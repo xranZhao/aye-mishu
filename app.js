@@ -1803,6 +1803,6 @@ if ('serviceWorker' in navigator) {
     reloadingForNewWorker = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js?v=8').then(registration => registration.update()).catch(error => console.warn('Service Worker 更新失败', error));
+  navigator.serviceWorker.register('./sw.js?v=9').then(registration => registration.update()).catch(error => console.warn('Service Worker 更新失败', error));
 }
 render();
