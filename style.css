@@ -929,3 +929,35 @@ button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transpar
     border-right:1px solid var(--line);
   }
 }
+
+/* ── v2 新增组件 ── */
+.page{display:grid;gap:0}
+
+/* 计时面板 */
+.timer-panel{text-align:center;padding:18px 14px}
+.timer-task-title{font-family:var(--serif);font-size:16px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.timer-clock{font-family:var(--serif);font-size:40px;font-weight:700;letter-spacing:.03em;color:var(--green-deep);font-variant-numeric:tabular-nums;margin-bottom:14px}
+.timer-btns{display:flex;gap:9px;max-width:260px;margin:0 auto}
+.timer-btns .btn-primary{flex:1.3}
+.timer-btns .btn-secondary{flex:1}
+
+/* 快捷操作 */
+.quick-actions{display:flex;gap:8px;margin-top:10px}
+.quick-actions .btn-secondary{flex:1;padding:10px 12px;font-size:13px}
+
+/* 秘书候选任务 */
+.candidates{margin:10px 0}
+.candidate{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px}
+.candidate-parent{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--ink)}
+.candidate-parent small{font-size:10px;color:var(--muted);font-weight:500;margin-left:6px}
+.candidate-children{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font-size:11px;color:var(--green-deep);background:var(--green-bg);border-radius:9px;padding:3px 8px}
+
+/* 排期提案列表 */
+.plan-list{margin:10px 0}
+.plan-row{display:flex;align-items:center;gap:9px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.plan-row:last-child{border-bottom:0}
+.plan-date{font-family:var(--serif);font-size:12px;font-weight:800;color:var(--green-deep);background:var(--green-bg);border-radius:7px;padding:3px 7px;white-space:nowrap}
+.plan-title{flex:1;font-family:var(--serif);font-size:13px;font-weight:700;color:var(--ink)}
+.plan-est{font-size:11px;color:var(--muted);white-space:nowrap}
+.plan-deferred{font-size:11px;color:var(--muted);background:var(--warm);border-radius:8px;padding:7px 10px;margin-bottom:8px;line-height:1.5}
