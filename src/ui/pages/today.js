@@ -54,7 +54,7 @@ export function renderToday({ tasks, timer, onStart, onPause, onResume, onStop, 
         <div class="brand">未尽</div>
         <div class="brand-subtitle">今天 · ${weekdayCN(dateStr)}</div>
       </div>
-      <div class="leaf-mark">✦</div>
+      <button class="leaf-mark" data-nav="settings" aria-label="设置">✦</button>
     </div>
     <div class="date-line">${dateStr}</div>
 
