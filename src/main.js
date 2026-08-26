@@ -82,10 +82,9 @@ async function handleAction(action, target) {
     const text = input?.value?.trim();
     if (!text) return;
     if (input) input.value = '';
-    const isFinishIntent = /开始排|就这些|帮我排|排一下|排这周|安排/.test(text);
     const result = await handleInput(session, text, { onUpdate: refresh });
-    // 如果用户明确要排期，且理解到了候选，则继续生成提案。
-    if (isFinishIntent && !result.failed && session.candidates.length) {
+    // 排期指令：handleInput 已拦截，不再跑 AI；候选非空则继续生成提案。
+    if (result.finishIntent && session.candidates.length) {
       try {
         await buildPlan(session, { onUpdate: refresh });
       } catch (_) { /* 已由 handleInput 状态机提示 */ }

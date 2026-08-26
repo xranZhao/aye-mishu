@@ -1,4 +1,4 @@
-const CACHE = 'weijin-v2-v2';
+const CACHE = 'weijin-v2-v3';
 const ASSETS = [
   './',
   './index.html',

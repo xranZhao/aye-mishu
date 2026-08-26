@@ -25,7 +25,7 @@ function extractJson(text) {
 
 // 调用一次（非流式），返回解析后的对象。失败抛 Error。
 // onStatus(phase) 供 UI 展示状态。
-export async function complete({ system, user, model = DEFAULT_MODEL, onStatus } = {}) {
+export async function complete({ system, user, model = DEFAULT_MODEL, history = [], onStatus } = {}) {
   let lastError = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
@@ -44,6 +44,7 @@ export async function complete({ system, user, model = DEFAULT_MODEL, onStatus }
           temperature: 0.3,
           messages: [
             { role: 'system', content: system },
+            ...history.slice(-20).map(m => ({ role: m.role, content: m.text })),
             { role: 'user', content: user }
           ]
         })

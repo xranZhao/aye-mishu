@@ -29,10 +29,11 @@ function normalizeCandidates(items) {
 }
 
 // 理解用户原话。onStatus 用于 UI 状态机展示。
-export async function understand(userText, { onStatus } = {}) {
+export async function understand(userText, { history = [], onStatus } = {}) {
   const result = await complete({
     system: understandSystem(),
     user: userText,
+    history,
     onStatus
   });
 

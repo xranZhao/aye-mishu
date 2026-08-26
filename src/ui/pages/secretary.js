@@ -76,8 +76,10 @@ export function renderSecretary({ session, go }) {
     </div>
 
     <div class="conversation">
-      ${session.lastMessage ? `<div class="message assistant"><div class="message-body">${esc(session.lastMessage)}</div></div>` : ''}
-      ${session.lastRawInput ? `<div class="message user"><div class="message-body">${esc(session.lastRawInput)}</div></div>` : ''}
+      ${(session.messages || []).map(m => {
+        const cls = m.role === 'user' ? 'user' : 'assistant';
+        return `<div class="message ${cls}"><div class="message-body">${esc(m.text)}</div></div>`;
+      }).join('')}
     </div>
 
     ${errorHtml}
